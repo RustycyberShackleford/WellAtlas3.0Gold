@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block header_actions %}<a class="btn green" href="/">← Map</a>{% endblock %}
+{% block content %}
+  <section class="glass card">
+    <h2>Shared: {{ customer['name'] }}</h2>
+    <p class="muted">{{ customer['address'] }} · {{ customer['phone'] }} · {{ customer['email'] }}</p>
+    <h3>Sites</h3>
+    <ul class="list">
+      {% for s in sites %}
+        <li>{{ s['name'] }}
+          <ul>
+            {% for j in s['jobs'] %}
+              <li><a href="{{ url_for('share_job_view', token=j['token']) }}">Job #{{ j['job_number'] }}</a></li>
+            {% endfor %}
+          </ul>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

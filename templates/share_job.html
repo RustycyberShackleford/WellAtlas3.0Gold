@@ -1,0 +1,16 @@
+
+{% extends "base.html" %}
+{% block header_actions %}<a class="btn green" href="/">← Map</a>{% endblock %}
+{% block content %}
+  <section class="glass card">
+    <h2>Shared Job #{{ job['job_number'] }}</h2>
+    <p><strong>Site:</strong> {{ site['name'] }} — <strong>Customer:</strong> {{ customer['name'] }}</p>
+    <p>{{ job['description'] or '' }}</p>
+    <h3>Notes</h3>
+    <ul class="list">
+      {% for n in notes %}
+        <li>{{ n['created_at'] }} — {{ n['body'] }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

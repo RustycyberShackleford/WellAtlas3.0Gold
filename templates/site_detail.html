@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block header_actions %}<a class="btn green" href="/customers">Customers</a>{% endblock %}
+{% block content %}
+  <section class="glass card">
+    <h2>{{ site['customer'] }} — {{ site['name'] }}</h2>
+    <p><strong>Coordinates:</strong> {{ site['latitude'] }}, {{ site['longitude'] }}</p>
+    <h3>Jobs</h3>
+    <ul class="list">
+      {% for j in jobs %}
+        <li>
+          <a href="{{ url_for('job_detail', site_id=site['id'], job_id=j['id']) }}">Job #{{ j['job_number'] }}</a>
+          <span class="badge {{ 'green' if j['status']=='Complete' else 'amber' if j['status']=='In Progress' else 'gray' }}">{{ j['status'] }}</span>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

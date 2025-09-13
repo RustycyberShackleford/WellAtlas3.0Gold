@@ -1,0 +1,12 @@
+
+{% extends "base.html" %}
+{% block header_actions %}<a class="btn green" href="/">← Map</a>{% endblock %}
+{% block content %}
+  <section class="glass card"><h2>Customers</h2>
+    <ul class="list">
+      {% for c in customers %}
+        <li><a href="{{ url_for('customer_detail', cid=c['id']) }}">{{ c['name'] }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

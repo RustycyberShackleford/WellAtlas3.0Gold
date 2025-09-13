@@ -1,0 +1,18 @@
+
+{% extends "base.html" %}
+{% block header_actions %}<a class="btn green" href="/customers">← All Customers</a>{% endblock %}
+{% block content %}
+  <section class="glass card">
+    <h2>{{ customer['name'] }}</h2>
+    <p class="muted">{{ customer['address'] }} · {{ customer['phone'] }} · {{ customer['email'] }}</p>
+    <div class="inline">
+      <a class="btn gray" href="{{ url_for('create_share_customer', cid=customer['id']) }}">Create Share Link (Customer)</a>
+    </div>
+    <h3>Sites</h3>
+    <ul class="list">
+      {% for s in sites %}
+        <li><a href="{{ url_for('site_detail', site_id=s['id']) }}">{{ s['name'] }}</a></li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

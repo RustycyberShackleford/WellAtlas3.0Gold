@@ -1,0 +1,28 @@
+
+{% extends "base.html" %}
+{% block header_actions %}<a class="btn green" href="/customers">Customers</a>{% endblock %}
+{% block content %}
+  <section class="glass card">
+    <h2>{{ site['customer'] }} — {{ site['name'] }} — Job #{{ job['job_number'] }}</h2>
+    <p>{{ job['description'] or '' }}</p>
+    <div class="inline">
+      <a class="btn gray" href="{{ url_for('create_share_job', job_id=job['id']) }}">Create Share Link (This Job)</a>
+      <label>Sort notes:</label>
+      <select id="sortNotes"><option value="desc">Newest first</option><option value="asc">Oldest first</option></select>
+    </div>
+    <ul class="list" id="notesList"></ul>
+  </section>
+  <script>
+    async function loadNotes(order){
+      const r = await fetch(`/api/job_notes?job_id={{ job['id'] }}&order=${order}`);
+      const data = await r.json();
+      const ul = document.getElementById('notesList'); ul.innerHTML = '';
+      data.forEach(n=>{
+        const li = document.createElement('li'); li.textContent = `${n.created_at} — ${n.body}`; ul.appendChild(li);
+      });
+    }
+    const sel = document.getElementById('sortNotes');
+    sel.addEventListener('change', ()=>loadNotes(sel.value));
+    loadNotes('desc');
+  </script>
+{% endblock %}

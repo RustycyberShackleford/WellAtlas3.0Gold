@@ -1,0 +1,19 @@
+
+<!doctype html><html><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WellAtlas 3.0</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.3/dist/leaflet.css"/>
+  <script src="https://unpkg.com/leaflet@1.9.3/dist/leaflet.js"></script>
+</head><body>
+<header class="header1">
+  <div class="container">
+    <div class="glass headerBar">
+      <div id="logo"><h1>WellAtlas 3.0</h1></div>
+      <div class="topActions">{% block header_actions %}{% endblock %}</div>
+    </div>
+  </div>
+</header>
+<main class="container" id="mapWrap">{% block content %}{% endblock %}</main>
+<footer class="footer">© WellAtlas — Demo build</footer>
+</body></html>
